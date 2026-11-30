@@ -9,6 +9,26 @@ EXTRACTION_RULES: Dict[str, Tuple[str, Dict[str, Any]]] = {
         "ENTITY_PERSON",
         {"confidence": 0.8, "pattern": "capitalized_name"},
     ),
+    r"(?:Python|JavaScript|TypeScript|React|Node|Docker|Kubernetes|AWS|GCP|Azure)": (
+        "ENTITY_SOFTWARE",
+        {"confidence": 0.9, "pattern": "known_software"},
+    ),
+    r"(?:algorithm|framework|model|approach|strategy|method|technique|pattern|architecture)": (
+        "ENTITY_CONCEPT",
+        {"confidence": 0.85, "pattern": "technical_concept"},
+    ),
+    r"(?:API|SDK|CLI|Framework|Library)": (
+        "ENTITY_SOFTWARE",
+        {"confidence": 0.8, "pattern": "software_suffix"},
+    ),
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December)": (
+        "ENTITY_DATE",
+        {"confidence": 0.9, "pattern": "month_name"},
+    ),
+    r"(?:Google|Microsoft|Apple|Amazon|Facebook)": (
+        "ENTITY_ORGANIZATION",
+        {"confidence": 0.9, "pattern": "known_org"},
+    ),
 }
 
 # Keyword sets - lists for predictable iteration order
