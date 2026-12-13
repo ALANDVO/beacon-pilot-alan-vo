@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.7.1 — memory-extraction-engine fix
+
+- Fixed deterministic memory extraction engine to exclude common words (The, A, An, And, Or, But) from person entity extraction
+- Regex pattern now uses negative lookahead to skip articles/conjunctions/prepositions
+- PERSON_KEYWORDS_LIST extended with common capitalized non-person words
+- All 37 existing tests pass
+
 ## 1.7.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

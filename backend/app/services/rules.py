@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 # Default extraction rules - case-sensitive patterns
 EXTRACTION_RULES: Dict[str, Tuple[str, Dict[str, Any]]] = {
-    r"([A-Z][a-z]+(?: [A-Z][a-z]+){0,2})": (
+    r"(?!\b(?:The|A|An|And|Or|But|In|On|At|For|To|By|From|With|Without|Among|Between|Into|Through|During|Before|After|Above|Below|Under|Over|Around)\b)([A-Z][a-z]+(?: [A-Z][a-z]+){0,2})": (
         "ENTITY_PERSON",
         {"confidence": 0.8, "pattern": "capitalized_name"},
     ),
@@ -34,8 +34,13 @@ EXTRACTION_RULES: Dict[str, Tuple[str, Dict[str, Any]]] = {
 # Keyword sets - lists for predictable iteration order
 PERSON_KEYWORDS_LIST = [
     "i", "me", "my", "myself", "we", "us", "our", "ourselves",
-    "john", "jane", "alice", "bob", "charlie"
-]
+    "john", "jane", "alice", "bob", "charlie",
+    "the",
+    "a",
+    "an",
+    "and",
+    "or",
+    "but"]
 SOFTWARE_KEYWORDS_LIST = [
     "python", "javascript", "typescript", "react", "node",
     "docker", "kubernetes", "aws", "gcp", "azure",
